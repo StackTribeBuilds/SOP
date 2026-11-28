@@ -12,6 +12,8 @@
  * - Content is matched on `key`. A draft or a "changes requested" item is
  *   replaced with the new text and goes back to review. Approved or sent items
  *   are never overwritten.
+ * - A content item with `leadKey` is outreach for that prospect (the lead's
+ *   `externalKey`) and shows on Grow → Outreach with the lead.
  * - To-dos are matched on `key`. Text is refreshed, but whether an item is
  *   ticked off is only set when it's first created, so a founder's tick stays.
  *
@@ -32,6 +34,7 @@ type LeadIn = {
   location?: string | null
   website?: string | null
   fitReason?: string | null
+  problemToSolve?: string | null // the one problem the outreach pitches
   requirement: string
   estimatedBudget?: number | null
   nextAction: string
@@ -54,6 +57,7 @@ type ContentIn = {
   scheduledFor?: string | null // YYYY-MM-DD, an India date
   sortOrder?: string | null
   feedback?: string | null
+  leadKey?: string | null // externalKey of the lead this outreach is for
 }
 
 type TaskIn = {
@@ -116,6 +120,7 @@ async function main() {
         location: l.location ?? null,
         website: l.website ?? null,
         fitReason: l.fitReason ?? null,
+        problemToSolve: l.problemToSolve ?? null,
         decisionMaker: l.decisionMaker ?? null,
         estimatedBudget: l.estimatedBudget ?? null,
       }
@@ -159,7 +164,13 @@ async function main() {
 
     for (const c of input.content ?? []) {
       const existing = await prisma.contentItem.findUnique({ where: { key: c.key } })
+      // Leads are written above, so on --apply a lead from this same file is already there
+      const leadId = c.leadKey
+        ? (await prisma.lead.findUnique({ where: { externalKey: c.leadKey }, select: { id: true } }))?.id ?? null
+        : null
+      if (c.leadKey && !leadId && apply) console.log(`  content  WARN     ${c.title}: no lead with externalKey ${c.leadKey}`)
       const fields = {
+        leadId,
         kind: c.kind,
         channel: c.channel,
         segment: c.segment ?? null,

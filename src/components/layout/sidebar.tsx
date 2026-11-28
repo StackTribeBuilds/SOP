@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation'
 import { signOut, useSession } from 'next-auth/react'
 import {
   BarChart3, BookOpen, Briefcase, CalendarCheck, CalendarClock, CalendarDays, CalendarRange, Columns3, FileSpreadsheet, Stamp,
-  FolderKanban, Gauge, Handshake, LineChart, ListChecks, LogOut, Mail, Menu, PiggyBank, Receipt, ScrollText, Sun, Target,
+  FolderKanban, Gauge, Handshake, LineChart, ListChecks, LogOut, Mail, Menu, PiggyBank, Receipt, ScrollText, Send, Sun, Target,
   TrendingUp, Users, Wallet, X, type LucideIcon,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -30,6 +30,7 @@ const founderNav: NavGroup[] = [
   {
     label: 'Grow',
     items: [
+      { name: 'Outreach', href: '/growth/outreach', icon: Send },
       { name: 'Approvals', href: '/growth/approvals', icon: Stamp },
       { name: 'Content calendar', href: '/growth/calendar', icon: CalendarClock },
       { name: 'Growth to-dos', href: '/growth/todos', icon: ListChecks },
@@ -83,6 +84,7 @@ const businessNav: NavGroup[] = [
     // View only for the sales team: founders approve and tick things off
     label: 'Grow',
     items: [
+      { name: 'Outreach', href: '/growth/outreach', icon: Send },
       { name: 'Approvals', href: '/growth/approvals', icon: Stamp },
       { name: 'Content calendar', href: '/growth/calendar', icon: CalendarClock },
       { name: 'Growth to-dos', href: '/growth/todos', icon: ListChecks },

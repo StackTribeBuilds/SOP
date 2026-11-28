@@ -47,6 +47,7 @@ export const LEAD_SEGMENT_LABEL: Record<LeadSegment, string> = {
   MANUFACTURER: 'Manufacturers',
   RESTAURANT: 'Restaurants & hospitality',
   D2C: 'D2C brands',
+  SERVICES: 'Sales-led businesses (CRM)',
 }
 
 export const CONTENT_KIND_LABEL: Record<ContentKind, string> = {
@@ -76,4 +77,16 @@ export const CONTENT_STATUS_BADGE: Record<ContentStatus, 'warning' | 'danger' | 
 export function shortDate(d: Date | string | null | undefined) {
   if (!d) return '—'
   return new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+}
+
+// What happened when someone worked an outreach lead (Grow → Outreach)
+export type Outcome = 'NO_ANSWER' | 'REPLIED' | 'MEETING' | 'NOT_INTERESTED' | 'WRONG_CONTACT' | 'NOTE'
+
+export const OUTCOME_LABEL: Record<Outcome, string> = {
+  NO_ANSWER: 'No answer / no reply yet',
+  REPLIED: 'Replied, interested',
+  MEETING: 'Meeting booked',
+  NOT_INTERESTED: 'Not interested',
+  WRONG_CONTACT: 'Wrong person or number',
+  NOTE: 'Just a note',
 }
