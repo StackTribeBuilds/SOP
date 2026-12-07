@@ -78,8 +78,8 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
               href={v.key === 'open' ? '/leads' : `/leads?view=${v.key}`}
               aria-current={view === v.key ? 'page' : undefined}
               className={cn(
-                'whitespace-nowrap rounded-md px-2.5 py-1 text-[13px] transition-colors',
-                view === v.key ? 'bg-foreground text-background' : 'text-muted-foreground hover:bg-muted'
+                'whitespace-nowrap rounded-lg border-2 border-ink px-2.5 py-1 text-[13px] font-bold transition-colors',
+                view === v.key ? 'bg-ink text-sun' : 'bg-card hover:bg-sun-soft'
               )}
             >
               {v.label} <span className="figure ml-0.5 opacity-70">{countFor(v.key)}</span>

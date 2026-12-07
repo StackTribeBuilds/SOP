@@ -1,20 +1,20 @@
 import type { Metadata } from 'next'
-import { IBM_Plex_Sans, IBM_Plex_Sans_Condensed } from 'next/font/google'
+import { Anton, Archivo } from 'next/font/google'
 import './globals.css'
 import { Providers } from '@/components/layout/providers'
 
-const plex = IBM_Plex_Sans({
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-plex',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-archivo',
   display: 'swap',
 })
 
-// Figures (money, counts) use the condensed cut so long rupee amounts stay compact
-const plexCondensed = IBM_Plex_Sans_Condensed({
+// Headings and big figures use a heavy condensed display face, slanted like a poster
+const anton = Anton({
   subsets: ['latin'],
-  weight: ['500', '600'],
-  variable: '--font-plex-condensed',
+  weight: '400',
+  variable: '--font-anton',
   display: 'swap',
 })
 
@@ -30,7 +30,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${plex.variable} ${plexCondensed.variable}`}>
+      <body className={`${archivo.variable} ${anton.variable}`}>
         <Providers>{children}</Providers>
       </body>
     </html>

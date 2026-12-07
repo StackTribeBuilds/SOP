@@ -7,9 +7,9 @@ export function MoneyProgress({ total, collected, owed }: { total: number; colle
   const owedPct = (owed / safe) * 100
   return (
     <div className="min-w-[140px]">
-      <div className="flex h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
+      <div className="flex h-3 overflow-hidden rounded-full border-2 border-ink bg-card" aria-hidden>
         <div className="bg-good" style={{ width: `${paidPct}%` }} />
-        <div className="bg-warn/70" style={{ width: `${owedPct}%` }} />
+        <div className="bg-sun" style={{ width: `${owedPct}%` }} />
       </div>
       <p className="mt-1 text-xs text-muted-foreground">
         <span className="figure font-medium text-foreground">{formatCurrency(collected)}</span> of{' '}

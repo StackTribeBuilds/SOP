@@ -18,8 +18,8 @@ export function ProjectNav({ projectId }: { projectId: string }) {
   ];
 
   return (
-    <div className="border-b overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-      <nav className="-mb-px flex gap-6 min-w-max" aria-label="Project sections">
+    <div className="overflow-x-auto pb-1 pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <nav className="flex gap-2 min-w-max" aria-label="Project sections">
         {navItems.map((item) => {
           const isActive = pathname === item.href;
           return (
@@ -27,10 +27,10 @@ export function ProjectNav({ projectId }: { projectId: string }) {
               key={item.name}
               href={item.href}
               className={cn(
-                "whitespace-nowrap py-2.5 px-0.5 border-b-2 text-[13.5px] font-medium transition-colors",
+                "pressable whitespace-nowrap rounded-lg px-3.5 py-1.5 text-[13.5px] font-bold",
                 isActive
-                  ? "border-primary text-primary"
-                  : "border-transparent text-muted-foreground hover:text-foreground hover:border-border"
+                  ? "bg-ink text-sun"
+                  : "bg-card hover:bg-sun-soft"
               )}
             >
               {item.name}

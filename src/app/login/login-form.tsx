@@ -42,30 +42,30 @@ export function LoginForm({ sessionExpired }: { sessionExpired: boolean }) {
   }
 
   return (
-    <div className="grid min-h-screen bg-card lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+    <div className="grid min-h-screen gap-6 bg-canvas p-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:p-6">
       {/* Brand panel: what this system exists to protect */}
-      <aside className="relative hidden flex-col justify-between overflow-hidden bg-sidebar p-12 text-sidebar-foreground lg:flex">
+      <aside className="relative hidden flex-col justify-between overflow-hidden rounded-3xl border-2 border-ink bg-ink p-12 text-white shadow-[6px_6px_0_0_var(--primary)] lg:flex">
         <div className="flex items-center gap-3">
-          <Image src="/logo.jpg" alt="" width={34} height={34} className="rounded-lg object-cover" />
-          <span className="text-[15px] font-semibold tracking-tight">StackTribe OS</span>
+          <Image src="/logo.jpg" alt="" width={38} height={38} className="rounded-lg border-2 border-sun object-cover" />
+          <span className="display text-[26px]">StackTribe <span className="text-sun">OS</span></span>
         </div>
 
         <div className="max-w-[30rem]">
-          <p className="figure text-[64px] font-semibold leading-[1] tracking-[-0.03em] text-white">
+          <p className="display text-[84px] leading-[0.95] text-white">
             <span className="block">Revenue</span>
-            <span className="block"><span className="text-[#a98ef0]">≠</span> Cash</span>
-            <span className="block"><span className="text-[#a98ef0]">≠</span> Profit</span>
+            <span className="block"><span className="text-sun">≠</span> Cash</span>
+            <span className="block"><span className="text-sun">≠</span> <span className="text-sun">Profit</span></span>
           </p>
-          <p className="mt-6 max-w-[34ch] text-[15px] leading-relaxed text-sidebar-muted">
+          <p className="mt-6 max-w-[34ch] text-[15px] leading-relaxed text-white/75">
             One place to run sales, delivery and money the way the Operating System Bible says, every day.
           </p>
         </div>
 
-        <ol className="grid grid-cols-3 gap-x-6 gap-y-3 border-t border-white/10 pt-6 text-[13px]">
+        <ol className="grid grid-cols-3 gap-x-6 gap-y-3 border-t-2 border-white/15 pt-6 text-[13px]">
           {GATES.map((gate, i) => (
             <li key={gate} className="flex items-baseline gap-2">
-              <span className="figure text-xs text-[#a98ef0]">{i + 1}</span>
-              <span className="text-sidebar-foreground/85">{gate}</span>
+              <span className="display text-base text-sun">{i + 1}</span>
+              <span className="font-medium text-white/85">{gate}</span>
             </li>
           ))}
         </ol>
@@ -73,17 +73,17 @@ export function LoginForm({ sessionExpired }: { sessionExpired: boolean }) {
 
       {/* Sign-in */}
       <main className="flex items-center justify-center px-6 py-12">
-        <div className="w-full max-w-[22rem]">
+        <div className="w-full max-w-[24rem] rounded-3xl border-2 border-ink bg-sun p-8 shadow-[6px_6px_0_0_var(--ink)]">
           <div className="mb-10 flex items-center gap-3 lg:hidden">
-            <Image src="/logo.jpg" alt="" width={34} height={34} className="rounded-lg object-cover" />
-            <span className="text-[15px] font-semibold tracking-tight">StackTribe OS</span>
+            <Image src="/logo.jpg" alt="" width={34} height={34} className="rounded-lg border-2 border-ink object-cover" />
+            <span className="display text-[24px]">StackTribe <span className="text-primary">OS</span></span>
           </div>
 
-          <h1 className="text-[28px] font-semibold tracking-[-0.02em]">Sign in</h1>
-          <p className="mt-1.5 text-sm text-muted-foreground">Use your StackTribe work email.</p>
+          <h1 className="display text-[44px]">Sign in</h1>
+          <p className="mt-1.5 text-sm font-medium text-ink/75">Use your StackTribe work email.</p>
 
           {sessionExpired && (
-            <p role="status" className="mt-6 rounded-md bg-warn-soft px-3 py-2 text-sm text-warn">
+            <p role="status" className="mt-6 rounded-lg border-2 border-ink bg-card px-3 py-2 text-sm font-medium">
               Your session ended or your account changed. Sign in again to continue.
             </p>
           )}
@@ -115,14 +115,14 @@ export function LoginForm({ sessionExpired }: { sessionExpired: boolean }) {
               />
             </div>
             {error && (
-              <p role="alert" className="rounded-md bg-bad-soft px-3 py-2 text-sm text-bad">{error}</p>
+              <p role="alert" className="rounded-lg border-2 border-ink bg-bad px-3 py-2 text-sm font-semibold text-white">{error}</p>
             )}
             <Button type="submit" className="h-11 w-full text-[15px]" disabled={loading}>
               {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Signing in</> : 'Sign in'}
             </Button>
           </form>
 
-          <p className="mt-10 text-xs text-muted-foreground">
+          <p className="mt-8 text-xs font-medium text-ink/70">
             Forgot your password? Ask a founder to reset it for you.
           </p>
         </div>

@@ -242,7 +242,7 @@ function ReasonDialog({ projectId, to, trigger, title, description, destructive 
   return (
     <Dialog open={open} onOpenChange={(o) => { setOpen(o); if (!o) { setBlocked(null); setReason('') } }}>
       <DialogTrigger asChild>
-        <Button size="sm" variant={destructive ? 'ghost' : 'outline'} className={destructive ? 'text-red-600' : ''}>{trigger}</Button>
+        <Button size="sm" variant={destructive ? 'destructive' : 'outline'}>{trigger}</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>

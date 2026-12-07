@@ -33,8 +33,8 @@ export function SentList({ emails, clientNames }: { emails: SentEmail[]; clientN
         <div className="flex flex-wrap gap-1" role="group" aria-label="Filter by type">
           {(['ALL', ...kinds] as const).map(k => (
             <button key={k} type="button" onClick={() => setKind(k)} aria-pressed={kind === k}
-              className={cn('rounded-md px-2.5 py-1 text-xs transition-colors',
-                kind === k ? 'bg-foreground text-background' : 'text-muted-foreground hover:bg-muted')}>
+              className={cn('rounded-lg border-2 border-ink px-2.5 py-1 text-xs font-bold transition-colors',
+                kind === k ? 'bg-ink text-sun' : 'bg-card hover:bg-sun-soft')}>
               {k === 'ALL' ? 'All' : EMAIL_KIND_LABEL[k]}
             </button>
           ))}

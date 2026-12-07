@@ -19,7 +19,7 @@ const TableHeader = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <thead ref={ref} className={cn("[&_tr]:border-b", className)} {...props} />
+  <thead ref={ref} className={cn("[&_tr]:border-b-2 [&_tr]:border-ink [&_tr]:hover:bg-transparent", className)} {...props} />
 ))
 TableHeader.displayName = "TableHeader"
 
@@ -42,7 +42,7 @@ const TableFooter = React.forwardRef<
   <tfoot
     ref={ref}
     className={cn(
-      "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0",
+      "border-t-2 border-ink bg-sun font-bold [&>tr]:last:border-b-0 [&>tr]:hover:bg-sun",
       className
     )}
     {...props}
@@ -57,7 +57,7 @@ const TableRow = React.forwardRef<
   <tr
     ref={ref}
     className={cn(
-      "border-b transition-colors hover:bg-muted/60 data-[state=selected]:bg-muted",
+      "border-b transition-colors hover:bg-sun-soft/60 data-[state=selected]:bg-sun-soft",
       className
     )}
     {...props}
@@ -72,7 +72,7 @@ const TableHead = React.forwardRef<
   <th
     ref={ref}
     className={cn(
-      "h-10 px-3 text-left align-middle text-xs font-medium text-muted-foreground bg-muted/50 whitespace-nowrap [&:has([role=checkbox])]:pr-0",
+      "h-11 px-3 text-left align-middle text-[13px] font-bold text-foreground bg-sun-soft whitespace-nowrap [&:has([role=checkbox])]:pr-0",
       className
     )}
     {...props}

@@ -119,10 +119,10 @@ export function KanbanBoard({ initialLeads }: { initialLeads: Lead[] }) {
           const stageValue = stageLeads.reduce((sum, l) => sum + (l.estimatedBudget ?? 0), 0);
           const closed = stage === 'WON' || stage === 'LOST';
           return (
-            <div key={stage} className={`flex-shrink-0 w-72 flex flex-col rounded-lg p-2 ${closed ? 'bg-muted/40' : 'bg-muted/70'}`}>
+            <div key={stage} className={`flex-shrink-0 w-72 flex flex-col rounded-2xl border-2 border-ink p-2.5 shadow-[var(--shadow-press)] ${closed ? 'bg-secondary' : 'bg-sun-soft'}`}>
               <div className="flex items-baseline justify-between px-1.5 pb-2 pt-1">
-                <h3 className="text-[13px] font-semibold">
-                  {LEAD_STAGE_LABEL[stage]} <span className="figure ml-1 font-normal text-muted-foreground">{stageLeads.length}</span>
+                <h3 className="display text-[19px]">
+                  {LEAD_STAGE_LABEL[stage]} <span className="ml-1 rounded-md border-2 border-ink bg-card px-1.5 align-middle font-sans text-xs font-bold not-italic">{stageLeads.length}</span>
                 </h3>
                 {stageValue > 0 && <span className="figure text-xs text-muted-foreground">{formatCurrency(stageValue)}</span>}
               </div>
@@ -143,7 +143,7 @@ export function KanbanBoard({ initialLeads }: { initialLeads: Lead[] }) {
                             ref={provided.innerRef}
                             {...provided.draggableProps}
                             {...provided.dragHandleProps}
-                            className={`rounded-md border bg-card p-3 text-sm ${snapshot.isDragging ? 'shadow-lg ring-2 ring-primary/30' : 'hover:border-primary/40'}`}
+                            className={`rounded-xl border-2 border-ink bg-card p-3 text-sm ${snapshot.isDragging ? 'rotate-1 shadow-[var(--shadow-surface)]' : 'shadow-[var(--shadow-press)] hover:bg-sun-soft/40'}`}
                           >
                             <div className="flex items-start justify-between gap-2">
                               <Link href={`/leads/${lead.id}`} className="font-medium leading-snug hover:text-primary">

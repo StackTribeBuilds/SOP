@@ -55,9 +55,9 @@ function Figure({ href, label, value, title, sub, tone }: {
 }) {
   return (
     <Link href={href} title={title}
-      className="group flex shrink-0 flex-col justify-center rounded-md px-2.5 py-1 hover:bg-muted sm:px-3">
-      <span className="text-[11.5px] text-muted-foreground leading-tight whitespace-nowrap">{label}</span>
-      <span className={cn('figure text-[17px] font-semibold leading-tight whitespace-nowrap',
+      className="group flex shrink-0 flex-col justify-center rounded-lg border-2 border-transparent px-2.5 py-0.5 hover:border-ink hover:bg-card sm:px-3">
+      <span className="text-[11.5px] font-semibold text-muted-foreground leading-tight whitespace-nowrap">{label}</span>
+      <span className={cn('display text-[21px] leading-tight whitespace-nowrap tabular-nums',
         tone === 'bad' && 'text-bad', tone === 'warn' && 'text-warn')}>
         {value}
         {sub}
@@ -72,9 +72,9 @@ export function MoneyBar({ data }: { data: MoneyBarData }) {
   const stale = data.cashAgeDays == null || data.cashAgeDays > 3
 
   return (
-    <div className="sticky top-0 z-30 border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85"
+    <div className="sticky top-0 z-30 bg-canvas/95 backdrop-blur supports-[backdrop-filter]:bg-canvas/85"
       style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
-      <div className="flex h-14 items-center gap-1 pl-14 pr-3 lg:pl-4 sm:pr-6">
+      <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-1 pl-14 pr-3 sm:pr-6 lg:px-8">
         <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none]">
           <Figure
             href="/dashboard"
@@ -82,14 +82,14 @@ export function MoneyBar({ data }: { data: MoneyBarData }) {
             title={`Floor ${formatCurrency(data.floor)}, ${daysAgo(data.cashAgeDays)}`}
             value={short(data.cash)}
             sub={
-              <span className="ml-2 inline-flex items-center gap-1 align-middle text-[11.5px] font-normal font-sans text-muted-foreground">
-                <span className={cn('h-2 w-2 rounded-full', zone.dot)} />
+              <span className="ml-2 inline-flex items-center gap-1 align-middle text-[11.5px] font-semibold not-italic font-sans text-muted-foreground">
+                <span className={cn('h-2.5 w-2.5 rounded-full border-[1.5px] border-ink', zone.dot)} />
                 <span className="hidden sm:inline">{zone.text}</span>
                 {stale && <span className="hidden text-warn xl:inline">, {daysAgo(data.cashAgeDays)}</span>}
               </span>
             }
           />
-          <span className="h-8 w-px shrink-0 bg-border" />
+          <span className="h-8 w-0.5 shrink-0 rounded-full bg-ink/15" />
           <Figure href="/finance/receivables" label="Owed to us" title="Sent invoices not yet paid" value={short(data.owed)} />
           <Figure
             href="/finance/receivables"
@@ -99,7 +99,7 @@ export function MoneyBar({ data }: { data: MoneyBarData }) {
             tone={data.overdue > 0 ? 'bad' : undefined}
           />
           <Figure href="/finance/forecast" label="Due in 7 days" title="Invoices falling due this coming week" value={short(data.dueNext7)} />
-          <span className="h-8 w-px shrink-0 bg-border hidden md:block" />
+          <span className="h-8 w-0.5 shrink-0 rounded-full bg-ink/15 hidden md:block" />
           <div className="hidden md:block">
             <Figure href="/sales" label="Pipeline, weighted" title="Qualified open deals × stage probability. Not cash (Bible §5.3)" value={short(data.weightedPipeline)} />
           </div>
@@ -116,19 +116,19 @@ function QuickAdd() {
   const [dialog, setDialog] = useState<Dialog>(null)
   const close = (open: boolean) => { if (!open) setDialog(null) }
 
-  const item = 'flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-sm outline-none data-[highlighted]:bg-muted'
+  const item = 'flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-sm font-semibold outline-none data-[highlighted]:bg-sun-soft'
 
   return (
     <>
       <DropdownMenu.Root>
         <DropdownMenu.Trigger asChild>
-          <Button size="sm" className="shrink-0">
+          <Button size="sm" variant="secondary" className="shrink-0">
             <Plus className="h-4 w-4" /> New <ChevronDown className="h-3.5 w-3.5 opacity-70" />
           </Button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>
           <DropdownMenu.Content align="end" sideOffset={6}
-            className="z-50 w-56 rounded-lg border bg-popover p-1 shadow-lg">
+            className="z-50 w-56 rounded-xl border-2 border-ink bg-popover p-1 shadow-[4px_4px_0_0_var(--ink)]">
             <DropdownMenu.Item className={item} onSelect={() => setDialog('lead')}>
               <Target className="h-4 w-4 text-muted-foreground" /> Lead
             </DropdownMenu.Item>

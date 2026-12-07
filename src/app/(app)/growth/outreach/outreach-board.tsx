@@ -101,8 +101,8 @@ export function OutreachBoard({
               onClick={() => setView(v.key)}
               aria-pressed={view === v.key}
               className={cn(
-                'whitespace-nowrap rounded-md px-2.5 py-1 text-[13px] transition-colors',
-                view === v.key ? 'bg-foreground text-background' : 'text-muted-foreground hover:bg-muted'
+                'whitespace-nowrap rounded-lg border-2 border-ink px-2.5 py-1 text-[13px] font-bold transition-colors',
+                view === v.key ? 'bg-ink text-sun' : 'bg-card hover:bg-sun-soft'
               )}
             >
               {v.label} <span className="figure ml-0.5 opacity-70">{count(v.key)}</span>
@@ -380,8 +380,8 @@ function OutcomeLogger({ leadId }: { leadId: string }) {
             onClick={() => setOutcome(o)}
             aria-pressed={outcome === o}
             className={cn(
-              'rounded-md border px-2.5 py-1 text-[13px] transition-colors',
-              outcome === o ? 'border-foreground bg-foreground text-background' : 'text-muted-foreground hover:bg-muted'
+              'rounded-lg border-2 border-ink px-2.5 py-1 text-[13px] font-bold transition-colors',
+              outcome === o ? 'bg-ink text-sun' : 'bg-card hover:bg-sun-soft'
             )}
           >
             {OUTCOME_LABEL[o]}
