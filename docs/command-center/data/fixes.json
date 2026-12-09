@@ -1,0 +1,232 @@
+[
+  {
+    "id": "fix-01",
+    "order": 1,
+    "wave": 1,
+    "title": "Change ® to ™ on every page",
+    "type": "Site",
+    "owner": "Nimesh",
+    "risk": "High",
+    "status": "todo"
+  },
+  {
+    "id": "fix-02",
+    "order": 2,
+    "wave": 1,
+    "title": "Publish privacy policy + notice under the contact form",
+    "type": "Site + lawyer",
+    "owner": "Aditya",
+    "risk": "High",
+    "status": "todo"
+  },
+  {
+    "id": "fix-03",
+    "order": 3,
+    "wave": 1,
+    "title": "Footer legal line: owner name + Udyam number (add GSTIN once issued)",
+    "type": "Site + CA",
+    "owner": "Both",
+    "risk": "High",
+    "status": "doing"
+  },
+  {
+    "id": "fix-04",
+    "order": 4,
+    "wave": 1,
+    "title": "Fix unprovable claims (12+ founders / 5 countries, 25+ products, senior, in-house devs); date-stamp store stats",
+    "type": "Site",
+    "owner": "Nimesh",
+    "risk": "High",
+    "status": "todo"
+  },
+  {
+    "id": "fix-05",
+    "order": 5,
+    "wave": 1,
+    "title": "Written portfolio + testimonial permission from all 12 clients",
+    "type": "Outreach",
+    "owner": "Nimesh",
+    "risk": "High",
+    "status": "todo"
+  },
+  {
+    "id": "fix-06",
+    "order": 6,
+    "wave": 1,
+    "title": "GST registration",
+    "type": "CA",
+    "owner": "Aditya",
+    "risk": "Med",
+    "status": "doing"
+  },
+  {
+    "id": "fix-07",
+    "order": 7,
+    "wave": 1,
+    "title": "File \"Stacktribe\" trademark application (Class 42)",
+    "type": "Trademark agent",
+    "owner": "Both",
+    "risk": "Med",
+    "status": "doing"
+  },
+  {
+    "id": "fix-08",
+    "order": 8,
+    "wave": 2,
+    "title": "Founders' agreement (sole proprietorship) or check partnership deed covers IP",
+    "type": "Lawyer",
+    "owner": "Both",
+    "risk": "High",
+    "status": "todo"
+  },
+  {
+    "id": "fix-09",
+    "order": 9,
+    "wave": 2,
+    "title": "Terms + MSA: liability cap, pre-existing IP, client indemnity, late payment",
+    "type": "Lawyer",
+    "owner": "Aditya",
+    "risk": "Med",
+    "status": "todo"
+  },
+  {
+    "id": "fix-10",
+    "order": 10,
+    "wave": 2,
+    "title": "Contractor agreements with IP assignment + confidentiality",
+    "type": "Lawyer",
+    "owner": "Aditya",
+    "risk": "Med",
+    "status": "todo"
+  },
+  {
+    "id": "fix-11",
+    "order": 11,
+    "wave": 2,
+    "title": "Domain, GitHub, Vercel, store accounts owned by the business, 2FA on",
+    "type": "Admin",
+    "owner": "Aditya",
+    "risk": "Med",
+    "status": "todo"
+  },
+  {
+    "id": "fix-12",
+    "order": 12,
+    "wave": 2,
+    "title": "Outreach rules: no cold WhatsApp/SMS, 1:1 email with opt-out, suppression list",
+    "type": "Process",
+    "owner": "Aditya",
+    "risk": "Med",
+    "status": "todo"
+  },
+  {
+    "id": "fix-13",
+    "order": 13,
+    "wave": 3,
+    "title": "www → apex redirect; /blog and /project 301s",
+    "type": "Site",
+    "owner": "Nimesh",
+    "risk": "Low",
+    "status": "todo"
+  },
+  {
+    "id": "fix-14",
+    "order": 14,
+    "wave": 3,
+    "title": "Security headers in vercel.json",
+    "type": "Site",
+    "owner": "Aditya",
+    "risk": "Med",
+    "status": "todo"
+  },
+  {
+    "id": "fix-15",
+    "order": 15,
+    "wave": 3,
+    "title": "Shorter titles + meta descriptions on every page",
+    "type": "Site",
+    "owner": "Nimesh",
+    "risk": "Low",
+    "status": "todo"
+  },
+  {
+    "id": "fix-16",
+    "order": 16,
+    "wave": 3,
+    "title": "Booking link after form submit; budget + timeline fields",
+    "type": "Site",
+    "owner": "Nimesh",
+    "risk": "Med",
+    "status": "todo"
+  },
+  {
+    "id": "fix-17",
+    "order": 17,
+    "wave": 3,
+    "title": "Cookieless analytics + conversion events",
+    "type": "Site",
+    "owner": "Aditya",
+    "risk": "Med",
+    "status": "todo"
+  },
+  {
+    "id": "fix-18",
+    "order": 18,
+    "wave": 3,
+    "title": "Business WhatsApp number + hello@ email in public HTML",
+    "type": "Site",
+    "owner": "Both",
+    "risk": "Low",
+    "status": "todo"
+  },
+  {
+    "id": "fix-19",
+    "order": 19,
+    "wave": 4,
+    "title": "Merge or rewrite the 4 hire-developer pages",
+    "type": "Site",
+    "owner": "Nimesh",
+    "risk": "Low",
+    "status": "todo"
+  },
+  {
+    "id": "fix-20",
+    "order": 20,
+    "wave": 4,
+    "title": "Google Business Profile, Clutch, GoodFirms listings",
+    "type": "Growth",
+    "owner": "Nimesh",
+    "risk": "Med",
+    "status": "todo"
+  },
+  {
+    "id": "fix-21",
+    "order": 21,
+    "wave": 4,
+    "title": "Pick one ICP + publish an indicative MVP price range",
+    "type": "Strategy",
+    "owner": "Both",
+    "risk": "Med",
+    "status": "todo"
+  },
+  {
+    "id": "fix-22",
+    "order": 22,
+    "wave": 4,
+    "title": "Start the blog with the 3 ready drafts",
+    "type": "Content",
+    "owner": "Aditya",
+    "risk": "Low",
+    "status": "todo"
+  },
+  {
+    "id": "fix-23",
+    "order": 23,
+    "wave": 4,
+    "title": "Consider LLP / Pvt Ltd (ask CA alongside GST)",
+    "type": "CA",
+    "owner": "Both",
+    "risk": "Med",
+    "status": "todo"
+  }
+]

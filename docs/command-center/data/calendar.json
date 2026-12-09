@@ -1,0 +1,262 @@
+[
+  {
+    "date": "2026-12-10",
+    "channel": "X",
+    "item": "X1"
+  },
+  {
+    "date": "2026-12-10",
+    "channel": "Ops",
+    "item": "Legal quick wins: remove ®, start client-permission emails (all 12)"
+  },
+  {
+    "date": "2026-12-11",
+    "channel": "LinkedIn",
+    "item": "L1 (A)"
+  },
+  {
+    "date": "2026-12-11",
+    "channel": "X",
+    "item": "X2"
+  },
+  {
+    "date": "2026-12-11",
+    "channel": "Ops",
+    "item": "Ship site-fixes P1 (redirects, titles/metas, headers); publish /privacy/ after lawyer check"
+  },
+  {
+    "date": "2026-12-12",
+    "channel": "Instagram",
+    "item": "Carousel: \"App or website?\" (from L4)"
+  },
+  {
+    "date": "2026-12-14",
+    "channel": "LinkedIn",
+    "item": "L2 (N)"
+  },
+  {
+    "date": "2026-12-14",
+    "channel": "X",
+    "item": "X3"
+  },
+  {
+    "date": "2026-12-14",
+    "channel": "Ops",
+    "item": "Weekly report #1 (baseline). Create GBP + Clutch + GoodFirms drafts (founders decide before creating accounts)"
+  },
+  {
+    "date": "2026-12-15",
+    "channel": "LinkedIn",
+    "item": "L4 (N)"
+  },
+  {
+    "date": "2026-12-15",
+    "channel": "X",
+    "item": "X4"
+  },
+  {
+    "date": "2026-12-15",
+    "channel": "Instagram",
+    "item": "Reel: founders at work, 30 s, \"who writes your code\""
+  },
+  {
+    "date": "2026-12-16",
+    "channel": "LinkedIn",
+    "item": "L5 (A)"
+  },
+  {
+    "date": "2026-12-16",
+    "channel": "X",
+    "item": "X5"
+  },
+  {
+    "date": "2026-12-16",
+    "channel": "Ops",
+    "item": "Outbound batch 1: 10 researched leads, Aditya sends by hand"
+  },
+  {
+    "date": "2026-12-17",
+    "channel": "X",
+    "item": "X6"
+  },
+  {
+    "date": "2026-12-17",
+    "channel": "Ops",
+    "item": "Blog #1 publish: \"How much does an MVP cost in India?\""
+  },
+  {
+    "date": "2026-12-18",
+    "channel": "LinkedIn",
+    "item": "L7 (A)"
+  },
+  {
+    "date": "2026-12-18",
+    "channel": "X",
+    "item": "X7"
+  },
+  {
+    "date": "2026-12-18",
+    "channel": "Ops",
+    "item": "Ask 4 past clients for Google reviews"
+  },
+  {
+    "date": "2026-12-19",
+    "channel": "Instagram",
+    "item": "Carousel: 5 questions before hiring a dev (L12)"
+  },
+  {
+    "date": "2026-12-21",
+    "channel": "LinkedIn",
+    "item": "L8 (N)"
+  },
+  {
+    "date": "2026-12-21",
+    "channel": "X",
+    "item": "X8"
+  },
+  {
+    "date": "2026-12-21",
+    "channel": "Ops",
+    "item": "Weekly report #2"
+  },
+  {
+    "date": "2026-12-22",
+    "channel": "LinkedIn",
+    "item": "L12 (N)"
+  },
+  {
+    "date": "2026-12-22",
+    "channel": "X",
+    "item": "X9"
+  },
+  {
+    "date": "2026-12-22",
+    "channel": "Instagram",
+    "item": "Reel: offline POS demo with dummy data (no client name unless permitted)"
+  },
+  {
+    "date": "2026-12-23",
+    "channel": "LinkedIn",
+    "item": "L11 (A)"
+  },
+  {
+    "date": "2026-12-23",
+    "channel": "X",
+    "item": "X10"
+  },
+  {
+    "date": "2026-12-23",
+    "channel": "Ops",
+    "item": "Outbound batch 2"
+  },
+  {
+    "date": "2026-12-24",
+    "channel": "X",
+    "item": "X11"
+  },
+  {
+    "date": "2026-12-24",
+    "channel": "Ops",
+    "item": "Light week: holidays; posts pre-written"
+  },
+  {
+    "date": "2026-12-25",
+    "channel": "LinkedIn",
+    "item": "L3 (A)*"
+  },
+  {
+    "date": "2026-12-25",
+    "channel": "X",
+    "item": "X12"
+  },
+  {
+    "date": "2026-12-26",
+    "channel": "Instagram",
+    "item": "Carousel: what we skipped in a v1"
+  },
+  {
+    "date": "2026-12-28",
+    "channel": "LinkedIn",
+    "item": "L6 (N)*"
+  },
+  {
+    "date": "2026-12-28",
+    "channel": "X",
+    "item": "X13"
+  },
+  {
+    "date": "2026-12-28",
+    "channel": "Ops",
+    "item": "Weekly report #3; plan January"
+  },
+  {
+    "date": "2026-12-29",
+    "channel": "LinkedIn",
+    "item": "L14 (A)"
+  },
+  {
+    "date": "2026-12-29",
+    "channel": "X",
+    "item": "X14"
+  },
+  {
+    "date": "2026-12-29",
+    "channel": "Instagram",
+    "item": "Reel: chai-break Q&A, one founder question"
+  },
+  {
+    "date": "2026-12-30",
+    "channel": "LinkedIn",
+    "item": "L9 (A)*"
+  },
+  {
+    "date": "2026-12-30",
+    "channel": "Ops",
+    "item": "Outbound batch 3"
+  },
+  {
+    "date": "2026-12-31",
+    "channel": "Ops",
+    "item": "Blog #2 publish: \"Build an MVP without a technical co-founder\""
+  },
+  {
+    "date": "2027-01-01",
+    "channel": "LinkedIn",
+    "item": "L10 (N)*"
+  },
+  {
+    "date": "2027-01-02",
+    "channel": "Instagram",
+    "item": "Carousel: our terms in 6 slides"
+  },
+  {
+    "date": "2027-01-04",
+    "channel": "LinkedIn",
+    "item": "L13 (C)"
+  },
+  {
+    "date": "2027-01-04",
+    "channel": "Ops",
+    "item": "Weekly report #4; month-1 review vs KPIs"
+  },
+  {
+    "date": "2027-01-05",
+    "channel": "Instagram",
+    "item": "Reel: year in review (real numbers only)"
+  },
+  {
+    "date": "2027-01-06",
+    "channel": "Ops",
+    "item": "Outbound batch 4; lead magnet live"
+  },
+  {
+    "date": "2027-01-07",
+    "channel": "Ops",
+    "item": "Blog #3 publish: \"Custom CRM vs Zoho for manufacturers\""
+  },
+  {
+    "date": "2027-01-08",
+    "channel": "Ops",
+    "item": "Ask 4 more clients for Clutch reviews; monthly review prep"
+  }
+]

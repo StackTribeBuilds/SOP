@@ -1,0 +1,254 @@
+[
+  {
+    "name": "4 Seas Solutions",
+    "industry": "SaaS",
+    "city": "Bhilwara",
+    "priority": "A"
+  },
+  {
+    "name": "Academic Flow",
+    "industry": "AI",
+    "city": "Jaipur",
+    "priority": "A"
+  },
+  {
+    "name": "AI WORKSFORCE INTELLIGENCE PRIVATE LIMITED",
+    "industry": "AI",
+    "city": "Jaipur",
+    "priority": "A"
+  },
+  {
+    "name": "Align Human Solutions",
+    "industry": "Human Resources",
+    "city": "Singh Bhoomi",
+    "priority": "A"
+  },
+  {
+    "name": "CodingDrop",
+    "industry": "AI",
+    "city": "Jaipur",
+    "priority": "A"
+  },
+  {
+    "name": "DFORR PRIVATE LIMITED",
+    "industry": "AR/VR/XR",
+    "city": "Jaipur",
+    "priority": "A"
+  },
+  {
+    "name": "FasalFix",
+    "industry": "Agritech",
+    "city": "Vill Thimoli",
+    "priority": "A"
+  },
+  {
+    "name": "FINOVANTA",
+    "industry": "SaaS",
+    "city": "Jaipur",
+    "priority": "A"
+  },
+  {
+    "name": "Gaadiflow Technologies private limited",
+    "industry": "Transportation & Storage",
+    "city": "Pratap Nagar Jaipur",
+    "priority": "A"
+  },
+  {
+    "name": "HEALTH MATRIX AI",
+    "industry": "Healthcare & Lifesciences",
+    "city": "Pali",
+    "priority": "A"
+  },
+  {
+    "name": "HIND ECOSYSTEM",
+    "industry": "AI",
+    "city": "Chhoti Khatu",
+    "priority": "A"
+  },
+  {
+    "name": "Internpathshala",
+    "industry": "Education",
+    "city": "Jaipur",
+    "priority": "A"
+  },
+  {
+    "name": "MEDRECON PRIVATE LIMITED",
+    "industry": "Healthcare & Lifesciences",
+    "city": "Jaipur",
+    "priority": "A"
+  },
+  {
+    "name": "Pelavora Intelligence Private Limited",
+    "industry": "AI",
+    "city": "Ganganagar",
+    "priority": "A"
+  },
+  {
+    "name": "PERSAI",
+    "industry": "AI",
+    "city": "Ajmer",
+    "priority": "A"
+  },
+  {
+    "name": "Plot App",
+    "industry": "Media & Entertainment",
+    "city": "Jaipur",
+    "priority": "A"
+  },
+  {
+    "name": "RUPICON FINTECH SERVICES PRIVATE LIMITED",
+    "industry": "SaaS",
+    "city": "Jhotwara",
+    "priority": "A"
+  },
+  {
+    "name": "SCENECRAFT LABS",
+    "industry": "AI",
+    "city": "Jaipur",
+    "priority": "A"
+  },
+  {
+    "name": "SchoolPass",
+    "industry": "SaaS",
+    "city": "Sorda",
+    "priority": "A"
+  },
+  {
+    "name": "SETULYTIX PRIVATE LIMITED",
+    "industry": "AI",
+    "city": "Anandpur Kalu",
+    "priority": "A"
+  },
+  {
+    "name": "sirenstack",
+    "industry": "AI",
+    "city": "Jaipur",
+    "priority": "A"
+  },
+  {
+    "name": "Socavi AI solutions LLP",
+    "industry": "AI",
+    "city": "Jaipur",
+    "priority": "A"
+  },
+  {
+    "name": "SOURCEOFTRUTH LABS LLP",
+    "industry": "AI",
+    "city": "Jodhpur",
+    "priority": "A"
+  },
+  {
+    "name": "SPARROW SPORTS ANALYTICS",
+    "industry": "Sports",
+    "city": "Taranagar",
+    "priority": "A"
+  },
+  {
+    "name": "STARTUP SETUP",
+    "industry": "SaaS",
+    "city": "Jaipur",
+    "priority": "A"
+  },
+  {
+    "name": "STRIPED LOTOS TECHNOLOGIES PRIVATE LIMITED",
+    "industry": "AI",
+    "city": "Jaipur",
+    "priority": "A"
+  },
+  {
+    "name": "THE PACE TRACK PRO SYSTEMS PVT. LTD.",
+    "industry": "Technology Hardware",
+    "city": "Jaipur",
+    "priority": "A"
+  },
+  {
+    "name": "TradeShield.io",
+    "industry": "SaaS",
+    "city": "Jaipur",
+    "priority": "A"
+  },
+  {
+    "name": "WOLVRIK PLATFORMS",
+    "industry": "Healthcare & Lifesciences",
+    "city": "Kota",
+    "priority": "A"
+  },
+  {
+    "name": "AURALIS ENTERPRISES (OPC) PRIVATE LIMITED",
+    "industry": "Automotive",
+    "city": "Jaipur",
+    "priority": "B"
+  },
+  {
+    "name": "CAVOR VENTURES PRIVATE LIMITED",
+    "industry": "Education",
+    "city": "Jaipur",
+    "priority": "B"
+  },
+  {
+    "name": "CHARGE2U",
+    "industry": "Others",
+    "city": "Jaipur",
+    "priority": "B"
+  },
+  {
+    "name": "EcoCool",
+    "industry": "Agritech",
+    "city": "Pathaina",
+    "priority": "B"
+  },
+  {
+    "name": "HindNovaX",
+    "industry": "Technology Hardware",
+    "city": "Bharatpur",
+    "priority": "B"
+  },
+  {
+    "name": "HOLISTECH HEALTH LLP",
+    "industry": "Healthcare & Lifesciences",
+    "city": "Jaipur",
+    "priority": "B"
+  },
+  {
+    "name": "KieKie Private Limited",
+    "industry": "Automotive",
+    "city": "Dholiya Pokhran",
+    "priority": "B"
+  },
+  {
+    "name": "Next-Gen Kinetic Smart Pair",
+    "industry": "IoT",
+    "city": "Sanganer",
+    "priority": "B"
+  },
+  {
+    "name": "QUADO TECHNOLOGIES PRIVATE LIMITED",
+    "industry": "Technology Hardware",
+    "city": "Nasirabad",
+    "priority": "B"
+  },
+  {
+    "name": "RENTCART",
+    "industry": "Retail",
+    "city": "Bhinmal",
+    "priority": "B"
+  },
+  {
+    "name": "Talent LegalWorks",
+    "industry": "Others",
+    "city": "Jaipur",
+    "priority": "B"
+  },
+  {
+    "name": "DORLETO TECHNOLOGIES PRIVATE LIMITED",
+    "industry": "Real Estate",
+    "city": "Pentikhera",
+    "priority": "C"
+  },
+  {
+    "name": "LumiPlate",
+    "industry": "Food & Beverages",
+    "city": "Jaipur",
+    "priority": "C"
+  }
+]

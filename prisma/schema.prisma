@@ -720,3 +720,37 @@ model GrowthTask {
 
   @@index([done])
 }
+
+// Command Center: site fixes and legal-risk items from the 9 Dec 2026 audit of
+// stacktribe.dev (docs/command-center). Seeded by `npm run command-center:seed`;
+// founders move each item through to do / doing / done.
+enum AuditItemKind {
+  FIX
+  LEGAL
+}
+
+enum AuditItemStatus {
+  TODO
+  DOING
+  DONE
+}
+
+model AuditItem {
+  id                String          @id @default(cuid())
+  key               String          @unique // stable id from the audit pack: "fix-01", "legal-03"
+  kind              AuditItemKind
+  sortOrder         Int             @default(0)
+  wave              Int? // fixes only: 1 to 4, in the order to do them
+  title             String
+  type              String? // fixes only: "Site", "Site + lawyer", ...
+  owner             String // as written in the pack: "Nimesh", "Aditya + lawyer", "CA", ...
+  risk              String // High, Med, Low
+  effort            String? // legal only: "S", "M", ...
+  status            AuditItemStatus @default(TODO)
+  statusChangedAt   DateTime?
+  statusChangedById String?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  @@index([kind, status])
+}

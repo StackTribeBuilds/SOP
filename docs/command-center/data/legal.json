@@ -1,0 +1,137 @@
+[
+  {
+    "id": "legal-01",
+    "order": 1,
+    "title": "Remove ® from the header (use ™ or nothing) until a registration certificate exists",
+    "risk": "High",
+    "owner": "Nimesh",
+    "effort": "S",
+    "status": "todo"
+  },
+  {
+    "id": "legal-02",
+    "order": 2,
+    "title": "Publish a privacy policy at /privacy/ + one-line notice under the form",
+    "risk": "High",
+    "owner": "Aditya + lawyer",
+    "effort": "S",
+    "status": "todo"
+  },
+  {
+    "id": "legal-03",
+    "order": 3,
+    "title": "Name the legal entity, registered address, CIN/LLPIN, GSTIN in footer and /terms/ (incorporate first if none)",
+    "risk": "High",
+    "owner": "CA",
+    "effort": "S (M if incorporating)",
+    "status": "doing"
+  },
+  {
+    "id": "legal-04",
+    "order": 4,
+    "title": "Substantiate or remove \"12+ founders / 5 countries\", \"25+ products shipped & live\", \"senior\", \"in-house developers\"; date-stamp store stats",
+    "risk": "High",
+    "owner": "Nimesh + Aditya",
+    "effort": "S",
+    "status": "todo"
+  },
+  {
+    "id": "legal-05",
+    "order": 5,
+    "title": "Get signed portfolio/testimonial permission from all 12 clients; pull any you can't get in 30 days",
+    "risk": "High",
+    "owner": "Nimesh",
+    "effort": "M",
+    "status": "todo"
+  },
+  {
+    "id": "legal-06",
+    "order": 6,
+    "title": "Founders' agreement with IP assignment to the entity",
+    "risk": "High",
+    "owner": "Lawyer",
+    "effort": "M",
+    "status": "todo"
+  },
+  {
+    "id": "legal-07",
+    "order": 7,
+    "title": "Add limitation of liability, pre-existing IP licence, client indemnity, late-payment and suspension clauses to the MSA",
+    "risk": "Med",
+    "owner": "Lawyer",
+    "effort": "M",
+    "status": "todo"
+  },
+  {
+    "id": "legal-08",
+    "order": 8,
+    "title": "DPA schedule + security/offboarding checklist for client data you touch",
+    "risk": "Med",
+    "owner": "Aditya + lawyer",
+    "effort": "M",
+    "status": "todo"
+  },
+  {
+    "id": "legal-09",
+    "order": 9,
+    "title": "Contractor/employee agreements with IP assignment and confidentiality",
+    "risk": "Med",
+    "owner": "Lawyer",
+    "effort": "S",
+    "status": "todo"
+  },
+  {
+    "id": "legal-10",
+    "order": 10,
+    "title": "Trademark search + application for \"Stacktribe\" (Class 42, consider 9/35)",
+    "risk": "Med",
+    "owner": "Trademark agent",
+    "effort": "M",
+    "status": "doing"
+  },
+  {
+    "id": "legal-11",
+    "order": 11,
+    "title": "Outreach rules: no cold WhatsApp/SMS, 1:1 email only with opt-out, suppression list",
+    "risk": "Med",
+    "owner": "Aditya",
+    "effort": "S",
+    "status": "todo"
+  },
+  {
+    "id": "legal-12",
+    "order": 12,
+    "title": "Confirm domain, GitHub, Vercel, store accounts are company-owned with 2FA",
+    "risk": "Med",
+    "owner": "Aditya",
+    "effort": "S",
+    "status": "todo"
+  },
+  {
+    "id": "legal-13",
+    "order": 13,
+    "title": "Funcall / Maya AI: confirm client ownership + indemnity in contract; review showcase copy",
+    "risk": "Med",
+    "owner": "Nimesh + lawyer",
+    "effort": "S",
+    "status": "todo"
+  },
+  {
+    "id": "legal-14",
+    "order": 14,
+    "title": "Icons8 credit kept; font licences confirmed; OSS licence report in every handover",
+    "risk": "Low",
+    "owner": "Nimesh",
+    "effort": "S",
+    "status": "todo"
+  },
+  {
+    "id": "legal-15",
+    "order": 15,
+    "title": "GDPR wording in privacy policy; cookieless analytics only",
+    "risk": "Low",
+    "owner": "Aditya",
+    "effort": "S",
+    "status": "todo"
+  }
+]

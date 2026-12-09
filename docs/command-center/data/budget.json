@@ -1,0 +1,32 @@
+[
+  {
+    "item": "Legal one-offs",
+    "pct": 40,
+    "note": "Privacy review, MSA, founders' agreement, trademark (months 1 to 3)"
+  },
+  {
+    "item": "Events & meetups",
+    "pct": 15,
+    "note": "Jaipur incubators and startup meetups"
+  },
+  {
+    "item": "Content help",
+    "pct": 15,
+    "note": "Carousel and lead-magnet design"
+  },
+  {
+    "item": "Paid test (month 3)",
+    "pct": 10,
+    "note": "LinkedIn boost of best post with a stop rule"
+  },
+  {
+    "item": "Tools",
+    "pct": 10,
+    "note": "Booking, cookieless analytics, free CRM"
+  },
+  {
+    "item": "Buffer",
+    "pct": 10,
+    "note": "Unallocated"
+  }
+]

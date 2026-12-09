@@ -1,0 +1,62 @@
+[
+  {
+    "metric": "High legal risks open",
+    "baseline": "5",
+    "target_30d": "0",
+    "target_90d": "0"
+  },
+  {
+    "metric": "Google reviews",
+    "baseline": "0",
+    "target_30d": "3",
+    "target_90d": "10"
+  },
+  {
+    "metric": "Clutch/GoodFirms reviews",
+    "baseline": "0",
+    "target_30d": "1",
+    "target_90d": "5"
+  },
+  {
+    "metric": "Founder LinkedIn posts / week",
+    "baseline": null,
+    "target_30d": "6",
+    "target_90d": "6"
+  },
+  {
+    "metric": "Qualified discovery calls / month",
+    "baseline": null,
+    "target_30d": "3",
+    "target_90d": "6"
+  },
+  {
+    "metric": "Scoping Sprints sold",
+    "baseline": "0",
+    "target_30d": "1",
+    "target_90d": "3"
+  },
+  {
+    "metric": "Projects signed",
+    "baseline": null,
+    "target_30d": "1",
+    "target_90d": "2"
+  },
+  {
+    "metric": "Outbound emails sent",
+    "baseline": "0",
+    "target_30d": "40",
+    "target_90d": "120"
+  },
+  {
+    "metric": "Blog posts live",
+    "baseline": "0",
+    "target_30d": "2",
+    "target_90d": "6"
+  },
+  {
+    "metric": "Lead-magnet downloads",
+    "baseline": "0",
+    "target_30d": "10",
+    "target_90d": "50"
+  }
+]

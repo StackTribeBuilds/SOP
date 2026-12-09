@@ -1,0 +1,57 @@
+[
+  {
+    "area": "Positioning & messaging",
+    "score": 6,
+    "reason": "Great voice and line; too many ICPs; hire pages off-brand"
+  },
+  {
+    "area": "Trust & credibility",
+    "score": 5,
+    "reason": "Real case studies and 2 verified store numbers; unverifiable headline stats, zero third-party proof"
+  },
+  {
+    "area": "Conversion",
+    "score": 5,
+    "reason": "Clear CTA, WhatsApp, short form; nothing actually gets booked, no pricing signal, no analytics, no lead magnet"
+  },
+  {
+    "area": "SEO",
+    "score": 6,
+    "reason": "Strong technical base and schema; long titles/metas, thin hire pages, no blog, no GBP"
+  },
+  {
+    "area": "Content & social",
+    "score": 3,
+    "reason": "Voice exists on-site only; no blog, no X, no visible founder content"
+  },
+  {
+    "area": "Sales & lead gen",
+    "score": 3,
+    "reason": "No entry offer, no pipeline evidence, one free data source"
+  },
+  {
+    "area": "Brand & design",
+    "score": 7,
+    "reason": "Distinctive and consistent; ® problem and unmeasured a11y/motion"
+  },
+  {
+    "area": "Security & hygiene",
+    "score": 5,
+    "reason": "HTTPS/HSTS, static; no CSP/frame/referrer headers, no SRI, exposed personal numbers"
+  },
+  {
+    "area": "Legal & compliance",
+    "score": 3,
+    "reason": "Plain-English terms are a plus; ®, no privacy policy, no entity, unsubstantiated claims"
+  },
+  {
+    "area": "Operations",
+    "score": 4,
+    "reason": "Good process; founder bottleneck, single points of failure"
+  },
+  {
+    "area": "Competitive position",
+    "score": 6,
+    "reason": "Real, ownable gap; not yet defended with proof or presence"
+  }
+]
