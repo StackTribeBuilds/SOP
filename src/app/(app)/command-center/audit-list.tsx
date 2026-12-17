@@ -9,8 +9,8 @@ import { shortDate } from '@/lib/labels'
 import { cn } from '@/lib/utils'
 
 const STATUSES: { value: AuditItemStatus; label: string; on: string }[] = [
-  { value: 'TODO', label: 'To do', on: 'bg-card text-foreground' },
-  { value: 'DOING', label: 'Doing', on: 'bg-sun text-ink' },
+  { value: 'TODO', label: 'To do', on: 'bg-card text-foreground shadow-[0_1px_2px_rgba(24,23,31,0.08)]' },
+  { value: 'DOING', label: 'Doing', on: 'bg-primary text-white' },
   { value: 'DONE', label: 'Done', on: 'bg-good text-white' },
 ]
 
@@ -42,17 +42,17 @@ export function AuditList({ items, groupByWave = false }: { items: AuditItemRow[
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink px-5 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3">
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by owner">
           {OWNER_FILTERS.map(f => (
             <button key={f.key} type="button" onClick={() => setOwner(f.key)} aria-pressed={owner === f.key}
-              className={cn('rounded-lg border-2 border-ink px-2.5 py-1 text-xs font-bold transition-colors',
-                owner === f.key ? 'bg-ink text-sun' : 'bg-card hover:bg-sun-soft')}>
+              className={cn('rounded-full px-3 py-1 text-xs font-medium transition-colors',
+                owner === f.key ? 'bg-foreground text-white' : 'text-muted-foreground hover:bg-[#ebe8f4] hover:text-foreground')}>
               {f.label}
             </button>
           ))}
         </div>
-        <label className="flex cursor-pointer items-center gap-2 text-xs font-bold">
+        <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-muted-foreground">
           <input type="checkbox" checked={hideDone} onChange={e => setHideDone(e.target.checked)} className="h-4 w-4 accent-primary" />
           Hide done
         </label>
@@ -64,9 +64,9 @@ export function AuditList({ items, groupByWave = false }: { items: AuditItemRow[
         groups.map(g => (
           <div key={g.label ?? 'all'}>
             {g.label && (
-              <div className="flex items-baseline justify-between bg-sun-soft px-5 py-2">
-                <h3 className="display text-[18px]">{g.label}</h3>
-                <span className="text-xs font-bold">
+              <div className="flex items-baseline justify-between border-b bg-muted/50 px-5 py-2">
+                <h3 className="text-[13px] font-semibold">{g.label}</h3>
+                <span className="text-xs text-muted-foreground">
                   {g.items.filter(i => i.status === 'DONE').length} of {g.items.length} done
                 </span>
               </div>
@@ -113,13 +113,12 @@ function AuditRow({ item }: { item: AuditItemRow }) {
           )}
         </div>
       </div>
-      <div className="flex shrink-0 overflow-hidden rounded-lg border-2 border-ink shadow-[var(--shadow-press)]" role="group"
+      <div className="flex shrink-0 gap-0.5 rounded-lg bg-secondary p-0.5" role="group"
         aria-label={`Status of ${item.key}`}>
-        {STATUSES.map((s, i) => (
+        {STATUSES.map(s => (
           <button key={s.value} type="button" disabled={pending} onClick={() => change(s.value)} aria-pressed={status === s.value}
-            className={cn('px-2.5 py-1 text-xs font-bold transition-colors disabled:cursor-wait',
-              i > 0 && 'border-l-2 border-ink',
-              status === s.value ? s.on : 'bg-card text-muted-foreground hover:bg-sun-soft hover:text-foreground')}>
+            className={cn('rounded-full px-3 py-1 text-xs font-medium transition-colors disabled:cursor-wait',
+              status === s.value ? s.on : 'text-muted-foreground hover:text-foreground')}>
             {s.label}
           </button>
         ))}

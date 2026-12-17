@@ -4,6 +4,7 @@ import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/lib/auth'
 import { getMoneyBar, getTodayData } from '@/lib/actions'
 import { cn, formatCurrency } from '@/lib/utils'
+import { AlertTriangle, ArrowDownLeft, Landmark, Receipt } from 'lucide-react'
 import { HeroChip, PageHeader, Stat, StatStrip } from '@/components/layout/page-header'
 import { TodayQueue } from './today-queue'
 import { UpdateBalanceDialog } from './quick-actions'
@@ -52,11 +53,11 @@ export default async function TodayPage() {
 
       {/* The four numbers a founder checks first */}
       <StatStrip>
-        <Stat label="Cash in bank" value={formatCurrency(money.cash)} hint={`Floor ${formatCurrency(money.floor)}`} />
-        <Stat label="Owed to us" value={formatCurrency(money.owed)} hint="Sent invoices not yet paid" />
-        <Stat label="Overdue" value={formatCurrency(money.overdue)} tone={money.overdue > 0 ? 'bad' : undefined}
+        <Stat featured icon={Landmark} label="Cash in bank" value={formatCurrency(money.cash)} hint={`Floor ${formatCurrency(money.floor)}`} />
+        <Stat icon={Receipt} label="Owed to us" value={formatCurrency(money.owed)} hint="Sent invoices not yet paid" />
+        <Stat icon={AlertTriangle} label="Overdue" value={formatCurrency(money.overdue)} tone={money.overdue > 0 ? 'bad' : undefined}
           hint={money.overdueCount ? `${money.overdueCount} invoice${money.overdueCount > 1 ? 's' : ''} past due` : 'Nothing past due'} />
-        <Stat label="Expected in this week" value={formatCurrency(today.thisWeek.expectedIn)} tone="good" hint={`${formatCurrency(today.thisWeek.expectedOut)} going out`} />
+        <Stat icon={ArrowDownLeft} label="Expected in this week" value={formatCurrency(today.thisWeek.expectedIn)} tone="good" hint={`${formatCurrency(today.thisWeek.expectedOut)} going out`} />
       </StatStrip>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
@@ -72,10 +73,10 @@ export default async function TodayPage() {
               </div>
               <UpdateBalanceButton />
             </div>
-            <p className="display mt-4 text-[40px] leading-none tabular-nums">{formatCurrency(money.cash)}</p>
-            <div className="relative mt-3 h-3.5 rounded-full border-2 border-ink bg-card" aria-hidden>
+            <p className="figure mt-4 text-[30px] font-semibold leading-none">{formatCurrency(money.cash)}</p>
+            <div className="relative mt-3 h-2 rounded-full bg-secondary" aria-hidden>
               <div className={cn('h-full rounded-full', zone.bar)} style={{ width: `${cashPct}%` }} />
-              <div className="absolute -top-1.5 h-5 w-0.5 bg-ink" style={{ left: `${floorPct}%` }} />
+              <div className="absolute -top-1 h-4 w-px bg-foreground/60" style={{ left: `${floorPct}%` }} />
             </div>
             <p className="mt-1.5 text-xs text-muted-foreground">
               Floor {formatCurrency(money.floor)}
@@ -124,8 +125,8 @@ export default async function TodayPage() {
                     <span>{s.stage.charAt(0) + s.stage.slice(1).toLowerCase()} <span className="text-muted-foreground">· {s.count}</span></span>
                     <span className="figure font-medium">{formatCurrency(s.value)}</span>
                   </div>
-                  <div className="mt-1 h-3 rounded-full border-2 border-ink bg-card">
-                    <div className="h-full rounded-full bg-primary" style={{ width: `${(s.value / maxStage) * 100}%` }} />
+                  <div className="mt-1 h-1.5 rounded-full bg-secondary">
+                    <div className="h-full rounded-full bg-primary/80" style={{ width: `${(s.value / maxStage) * 100}%` }} />
                   </div>
                 </li>
               ))}

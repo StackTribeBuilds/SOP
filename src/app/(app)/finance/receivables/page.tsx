@@ -31,7 +31,7 @@ export default async function ReceivablesPage() {
       />
 
       <StatStrip>
-        <Stat label="Owed to us" value={formatCurrency(totalOutstanding)} hint={`${formatCurrency(totalExpected)} expected at current probabilities`} />
+        <Stat featured label="Owed to us" value={formatCurrency(totalOutstanding)} hint={`${formatCurrency(totalExpected)} expected at current probabilities`} />
         <Stat label="Not yet due" value={formatCurrency(agingSummary.current)} tone="good" />
         <Stat label="1–30 days late" value={formatCurrency(agingSummary['1-30'])} tone={agingSummary['1-30'] > 0 ? 'warn' : undefined} />
         <Stat label="31–60 days late" value={formatCurrency(agingSummary['31-60'])} tone={agingSummary['31-60'] > 0 ? 'bad' : undefined} />

@@ -1,7 +1,7 @@
+import type { LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-// One header shape for every page: a black hero with the title in poster type, the page's
-// purpose under it, and its main actions on the right. The title's last word is set in yellow.
+// One header shape for every page: what this page is for, and its main action on the right
 export function PageHeader({
   title,
   description,
@@ -13,77 +13,84 @@ export function PageHeader({
   actions?: React.ReactNode
   className?: string
 }) {
-  const words = title.trim().split(' ')
-  const last = words.pop()
   return (
-    <div className={cn(
-      'flex flex-col gap-4 rounded-2xl border-2 border-ink bg-ink px-5 py-5 text-white shadow-[var(--shadow-surface)] sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-6',
-      className
-    )}>
+    <div className={cn('flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between', className)}>
       <div className="min-w-0">
-        <h1 className="display text-[34px] sm:text-[44px]">
-          {words.length > 0 && <>{words.join(' ')} </>}
-          <span className="text-sun">{last}</span>
-        </h1>
+        <h1 className="text-[28px] leading-tight tracking-[-0.03em] sm:text-[30px]">{title}</h1>
         {/* A div, not a p: descriptions may contain badges, which render as divs */}
-        {description && <div className="mt-2 max-w-[70ch] text-sm text-white/80">{description}</div>}
+        {description && <div className="mt-1 max-w-[70ch] text-sm text-muted-foreground">{description}</div>}
       </div>
       {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
     </div>
   )
 }
 
-// The tilted yellow card that sits in a hero's corner: a short label and one line under it
+// A small pill beside a page title: a label and the date or period it covers
 export function HeroChip({ label, sub }: { label: string; sub?: React.ReactNode }) {
   return (
-    <div className="hidden -rotate-2 rounded-xl border-2 border-ink bg-sun px-5 py-2.5 sm:block text-center text-ink shadow-[4px_4px_0_0_var(--primary)]">
-      <p className="display text-[28px] leading-none">{label}</p>
-      {sub && <p className="mt-1 text-xs font-bold">{sub}</p>}
+    <div className="inline-flex items-center gap-2 rounded-full border bg-card py-1 pl-1 pr-3 text-[13px] shadow-[var(--shadow-surface)]">
+      <span className="rounded-full bg-primary-soft px-2 py-0.5 text-xs font-medium text-primary-strong">{label}</span>
+      {sub && <span className="font-medium text-muted-foreground">{sub}</span>}
     </div>
   )
 }
 
-// A labelled figure, shown as a bold tile. Used for the handful of numbers a page is about.
-// Toned figures take their meaning's colour (green good, yellow warn, red bad); untoned tiles
-// take the strip's rotating palette.
+// A labelled figure. Used for the handful of numbers a page is about, not as decoration.
+// One stat per page can be `featured`: it sits on the brand gradient as the page's headline number.
 export function Stat({
   label,
   value,
   hint,
   tone,
+  icon: Icon,
+  featured,
   className,
 }: {
   label: string
   value: React.ReactNode
   hint?: React.ReactNode
   tone?: 'good' | 'warn' | 'bad'
+  icon?: LucideIcon
+  featured?: boolean
   className?: string
 }) {
   return (
-    <div
-      data-tone={tone ?? 'plain'}
-      className={cn(
-        'min-w-0 rounded-2xl border-2 border-ink bg-card px-4 py-4 shadow-[var(--shadow-surface)]',
-        tone === 'good' && 'bg-good text-white',
-        tone === 'warn' && 'bg-sun text-ink',
-        tone === 'bad' && 'bg-bad text-white',
-        className
-      )}
-    >
-      <p className="text-[13px] font-bold">{label}</p>
-      <p className="display mt-1.5 text-[26px] leading-none tabular-nums sm:text-[34px]">{value}</p>
-      {hint && <p className="mt-2 text-xs font-medium opacity-80">{hint}</p>}
+    <div className={cn(
+      'relative min-w-0 overflow-hidden px-5 py-4',
+      featured
+        ? 'rounded-2xl bg-brand-gradient text-white shadow-[0_10px_30px_-12px_rgba(95,68,168,0.7)]'
+        : 'surface',
+      className
+    )}>
+      {/* A soft highlight in the corner of the featured card */}
+      {featured && <div className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-white/10" aria-hidden />}
+      <div className="flex items-start justify-between gap-3">
+        <p className={cn('text-[13px]', featured ? 'text-white/80' : 'text-muted-foreground')}>{label}</p>
+        {Icon && (
+          <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-full',
+            featured ? 'bg-white/15 text-white'
+              : tone === 'good' ? 'bg-good-soft text-good'
+              : tone === 'warn' ? 'bg-warn-soft text-warn'
+              : tone === 'bad' ? 'bg-bad-soft text-bad'
+              : 'bg-primary-soft text-primary')}>
+            <Icon className="h-4 w-4" />
+          </span>
+        )}
+      </div>
+      <p className={cn('figure mt-1 text-[24px] font-bold leading-none sm:text-[28px]',
+        !featured && tone === 'good' && 'text-good', !featured && tone === 'warn' && 'text-warn', !featured && tone === 'bad' && 'text-bad')}>
+        {value}
+      </p>
+      {hint && <p className={cn('mt-2 text-xs', featured ? 'text-white/75' : 'text-muted-foreground')}>{hint}</p>}
     </div>
   )
 }
 
-// A row of stat tiles. Untoned tiles rotate yellow, purple, white so a row never looks flat.
+// A row of stat cards
 export function StatStrip({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <div className={cn(
-      'grid grid-cols-2 gap-4 md:grid-flow-col md:auto-cols-fr md:grid-cols-none',
-      '[&>[data-tone=plain]:nth-child(3n+1)]:bg-sun',
-      '[&>[data-tone=plain]:nth-child(3n+2)]:bg-primary [&>[data-tone=plain]:nth-child(3n+2)]:text-white',
+      'grid grid-cols-2 gap-3 md:grid-flow-col md:auto-cols-fr md:grid-cols-none lg:gap-4',
       // On phones an odd last stat takes the full row instead of leaving a gap
       '[&>*:last-child:nth-child(odd)]:col-span-2 md:[&>*:last-child:nth-child(odd)]:col-span-1',
       className

@@ -23,7 +23,7 @@ export default async function ClientsPage() {
       />
 
       <StatStrip>
-        <Stat label="Clients" value={clients.length} />
+        <Stat featured label="Clients" value={clients.length} />
         <Stat label="Onboarding pending" value={pending.length} tone={pending.length ? "warn" : undefined} />
         <Stat label="Collected to date" value={formatCurrency(clients.reduce((s, c) => s + c.collected, 0))} tone="good" />
         <Stat label="Owed by clients" value={formatCurrency(clients.reduce((s, c) => s + c.owed, 0))} />

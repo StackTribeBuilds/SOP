@@ -1,20 +1,13 @@
 import type { Metadata } from 'next'
-import { Anton, Archivo } from 'next/font/google'
+import { Karla } from 'next/font/google'
 import './globals.css'
 import { Providers } from '@/components/layout/providers'
 
-const archivo = Archivo({
+// Body text. Headings and figures use Satoshi (Fontshare, free for commercial use),
+// which isn't on Google Fonts, so it's loaded from Fontshare's stylesheet below.
+const karla = Karla({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-archivo',
-  display: 'swap',
-})
-
-// Headings and big figures use a heavy condensed display face, slanted like a poster
-const anton = Anton({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-anton',
+  variable: '--font-karla',
   display: 'swap',
 })
 
@@ -30,7 +23,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${archivo.variable} ${anton.variable}`}>
+      <head>
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" />
+      </head>
+      <body className={karla.variable}>
         <Providers>{children}</Providers>
       </body>
     </html>

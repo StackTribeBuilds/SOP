@@ -54,8 +54,8 @@ export function ApprovalList({ items, showAll = false, canEdit }: { items: Conte
               onClick={() => setFilter(f.key)}
               aria-pressed={filter === f.key}
               className={cn(
-                'whitespace-nowrap rounded-lg border-2 border-ink px-2.5 py-1 text-[13px] font-bold transition-colors',
-                filter === f.key ? 'bg-ink text-sun' : 'bg-card hover:bg-sun-soft'
+                'whitespace-nowrap rounded-full px-3 py-1 text-[13px] font-medium transition-colors',
+                filter === f.key ? 'bg-foreground text-white' : 'text-muted-foreground hover:bg-[#ebe8f4] hover:text-foreground'
               )}
             >
               {f.label} <span className="figure ml-0.5 opacity-70">{countFor(f.key)}</span>

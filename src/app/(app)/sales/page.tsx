@@ -33,7 +33,7 @@ export default async function SalesPipelinePage() {
       />
 
       <StatStrip>
-        <Stat label="Pipeline value" value={formatCurrency(totalValue)} hint="Budgets of qualified open deals" />
+        <Stat featured label="Pipeline value" value={formatCurrency(totalValue)} hint="Budgets of qualified open deals" />
         <Stat label="Weighted" value={formatCurrency(weightedValue)} hint="Value × chance of closing at each stage" />
         <Stat label="Open deals" value={activeDeals} />
         <Stat label="Win rate" value={`${winRate.toFixed(0)}%`} hint="Won ÷ (won + lost)" />

@@ -131,85 +131,88 @@ export function Sidebar() {
       <button
         type="button"
         onClick={() => setSidebarOpen(true)}
-        className="pressable lg:hidden fixed top-3 left-3 z-50 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-sun text-ink"
+        className="lg:hidden fixed top-3 left-3 z-50 inline-flex h-9 w-9 items-center justify-center rounded-lg border bg-card text-foreground shadow-[var(--shadow-surface)]"
         aria-label="Open menu"
       >
         <Menu className="h-5 w-5" />
       </button>
 
       {sidebarOpen && (
-        <div className="lg:hidden fixed inset-0 z-40 bg-ink/50" onClick={() => setSidebarOpen(false)} />
+        <div className="lg:hidden fixed inset-0 z-40 bg-[#18171f]/30" onClick={() => setSidebarOpen(false)} />
       )}
 
-      {/* A floating yellow panel, inset from the window edge like a printed card */}
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex w-64 p-3 transition-transform duration-200 lg:translate-x-0 lg:p-4 lg:pr-0',
+          'fixed inset-y-0 left-0 z-50 flex w-64 p-3 transition-transform duration-200 lg:translate-x-0',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         )}
       >
-        <div className="flex min-h-0 flex-1 flex-col rounded-2xl border-2 border-ink bg-sidebar text-sidebar-foreground shadow-[var(--shadow-surface)]">
-          <div className="flex items-center justify-between px-4 pb-2 pt-4">
-            <Link href={isFounder ? '/dashboard' : '/bde'} className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg border-2 border-ink bg-primary shadow-[var(--shadow-press)]">
-                <Image src="/logo.jpg" alt="" width={32} height={32} className="h-full w-full object-cover" />
-              </span>
-              <span className="display text-[22px] leading-none">StackTribe <span className="text-primary">OS</span></span>
-            </Link>
-            <button type="button" className="lg:hidden text-ink" onClick={() => setSidebarOpen(false)} aria-label="Close menu">
-              <X className="h-5 w-5" />
+        {/* Floats on the canvas as its own rounded panel */}
+        <div className="flex min-h-0 flex-1 flex-col rounded-2xl border bg-sidebar text-sidebar-foreground shadow-[var(--shadow-surface)]">
+        <div className="flex h-16 items-center justify-between px-4">
+          <Link href={isFounder ? '/dashboard' : '/bde'} className="flex items-center gap-2.5">
+            {/* The logo file has wide white margins, so it's scaled up inside a clipped tile */}
+            <span className="h-8 w-8 overflow-hidden rounded-lg">
+              <Image src="/logo.jpg" alt="" width={64} height={64} className="h-full w-full scale-[2.1] object-cover" />
+            </span>
+            <span className="font-heading text-[16px] font-bold tracking-[-0.02em]">StackTribe <span className="text-primary">OS</span></span>
+          </Link>
+          <button type="button" className="lg:hidden text-sidebar-muted" onClick={() => setSidebarOpen(false)} aria-label="Close menu">
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <nav className="flex-1 overflow-y-auto px-3 pb-4 pt-1 space-y-5 [scrollbar-width:thin]">
+          {navigation.map((group, gi) => (
+            <div key={group.label ?? gi} className="space-y-0.5">
+              {group.label && (
+                <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-sidebar-muted">{group.label}</p>
+              )}
+              {group.items.map((item) => {
+                const active = item.href === activeHref
+                const Icon = item.icon
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setSidebarOpen(false)}
+                    aria-current={active ? 'page' : undefined}
+                    className={cn(
+                      'group flex items-center gap-2.5 rounded-xl px-3 py-2 text-[14px] transition-all',
+                      active
+                        ? 'bg-brand-gradient font-semibold text-white shadow-[0_6px_16px_-6px_rgba(127,100,193,0.7)]'
+                        : 'text-sidebar-foreground/85 hover:bg-[#f3f0fa] hover:text-foreground'
+                    )}
+                  >
+                    <Icon className={cn('h-4 w-4 shrink-0', active ? 'text-white' : 'text-sidebar-muted group-hover:text-primary')} />
+                    {item.name}
+                  </Link>
+                )
+              })}
+            </div>
+          ))}
+        </nav>
+
+        <div className="border-t p-3">
+          <div className="flex items-center gap-2.5 px-1">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-semibold text-primary-strong">
+              {session?.user?.name?.charAt(0) ?? '·'}
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[13px] font-medium">{session?.user?.name}</p>
+              <p className="truncate text-xs text-sidebar-muted">{role ? ROLE_LABEL[role] ?? role : ''}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => signOut({ callbackUrl: '/login' })}
+              className="rounded-md p-1.5 text-sidebar-muted hover:bg-muted hover:text-foreground"
+              aria-label="Sign out"
+              title="Sign out"
+            >
+              <LogOut className="h-4 w-4" />
             </button>
           </div>
-
-          <nav className="flex-1 overflow-y-auto px-3 pb-3 pt-2 space-y-4 [scrollbar-width:thin]">
-            {navigation.map((group, gi) => (
-              <div key={group.label ?? gi} className="space-y-1">
-                {group.label && <p className="px-1 pb-0.5 text-[13px] font-extrabold text-ink">{group.label}</p>}
-                {group.items.map((item) => {
-                  const active = item.href === activeHref
-                  const Icon = item.icon
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setSidebarOpen(false)}
-                      aria-current={active ? 'page' : undefined}
-                      className={cn(
-                        'group flex items-center gap-2.5 rounded-lg border-2 px-2.5 py-1.5 text-[13.5px] font-semibold transition-colors',
-                        active
-                          ? 'border-ink bg-sidebar-active text-white shadow-[var(--shadow-press)]'
-                          : 'border-transparent text-ink hover:border-ink/80 hover:bg-white/45'
-                      )}
-                    >
-                      <Icon className={cn('h-4 w-4 shrink-0', active ? 'text-white' : 'text-ink/70 group-hover:text-ink')} />
-                      {item.name}
-                    </Link>
-                  )
-                })}
-              </div>
-            ))}
-          </nav>
-
-          <div className="border-t-2 border-ink p-3">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-card text-sm font-extrabold">
-                {session?.user?.name?.charAt(0) ?? '·'}
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] font-bold">{session?.user?.name}</p>
-                <p className="truncate text-xs font-medium text-sidebar-muted">{role ? ROLE_LABEL[role] ?? role : ''}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => signOut({ callbackUrl: '/login' })}
-                className="pressable rounded-lg bg-card p-1.5 text-ink"
-                aria-label="Sign out"
-                title="Sign out"
-              >
-                <LogOut className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
+        </div>
         </div>
       </aside>
     </>

@@ -33,7 +33,7 @@ export default async function ProjectsPage() {
       />
 
       <StatStrip>
-        <Stat label="In progress" value={active.length} hint={`${projects.filter(p => p.status === "NOT_STARTED").length} waiting to start`} />
+        <Stat featured label="In progress" value={active.length} hint={`${projects.filter(p => p.status === "NOT_STARTED").length} waiting to start`} />
         <Stat label="At risk, delayed or blocked" value={troubled.length} tone={troubled.length ? "bad" : undefined} />
         <Stat label="Contracted (active)" value={formatCurrency(active.reduce((s, p) => s + p.contractValue, 0))} />
         <Stat label="Collected (active)" value={formatCurrency(active.reduce((s, p) => s + p.collected, 0))} tone="good"

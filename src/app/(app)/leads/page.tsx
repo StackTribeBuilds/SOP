@@ -63,7 +63,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
       />
 
       <StatStrip>
-        <Stat label="Open leads" value={open.length} hint={`${unqualified.length} not qualified yet`} />
+        <Stat featured label="Open leads" value={open.length} hint={`${unqualified.length} not qualified yet`} />
         <Stat label="Follow-ups late" value={late.length} tone={late.length ? 'bad' : undefined} hint="Next action date passed" />
         <Stat label="Qualified pipeline" value={formatCurrency(pipeline.reduce((s, l) => s + (l.estimatedBudget ?? 0), 0))}
           hint={`${formatCurrency(pipeline.reduce((s, l) => s + (l.estimatedBudget ?? 0) * (STAGE_PROBABILITY[l.stage] ?? 0), 0))} weighted`} />
@@ -78,8 +78,8 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
               href={v.key === 'open' ? '/leads' : `/leads?view=${v.key}`}
               aria-current={view === v.key ? 'page' : undefined}
               className={cn(
-                'whitespace-nowrap rounded-lg border-2 border-ink px-2.5 py-1 text-[13px] font-bold transition-colors',
-                view === v.key ? 'bg-ink text-sun' : 'bg-card hover:bg-sun-soft'
+                'whitespace-nowrap rounded-full px-3 py-1 text-[13px] font-medium transition-colors',
+                view === v.key ? 'bg-foreground text-white' : 'text-muted-foreground hover:bg-[#ebe8f4] hover:text-foreground'
               )}
             >
               {v.label} <span className="figure ml-0.5 opacity-70">{countFor(v.key)}</span>
