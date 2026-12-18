@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { signOut, useSession } from 'next-auth/react'
-import { Scale,
+import { Scale, Clock,
   BarChart3, BookOpen, Briefcase, CalendarCheck, CalendarClock, CalendarDays, CalendarRange, Columns3, FileSpreadsheet, Stamp,
   FolderKanban, Gauge, Handshake, LineChart, ListChecks, LogOut, Mail, Menu, PiggyBank, Radar, Receipt, ScrollText, Send, Sun, Target,
   TrendingUp, Users, Wallet, X, type LucideIcon,
@@ -21,6 +21,7 @@ const founderNav: NavGroup[] = [
     label: null,
     items: [
       { name: 'Today', href: '/dashboard', icon: Sun },
+      { name: 'Day planner', href: '/planner', icon: Clock },
       { name: 'Command center', href: '/command-center', icon: Radar },
     ],
   },
@@ -77,7 +78,7 @@ const founderNav: NavGroup[] = [
 ]
 
 const businessNav: NavGroup[] = [
-  { label: null, items: [{ name: 'My day', href: '/bde', icon: Sun }] },
+  { label: null, items: [{ name: 'My day', href: '/bde', icon: Sun }, { name: 'Day planner', href: '/planner', icon: Clock }] },
   {
     label: 'Sell',
     items: [

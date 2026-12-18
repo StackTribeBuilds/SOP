@@ -819,3 +819,32 @@ model FundEntry {
 
   @@index([fund, date])
 }
+
+// ============================================
+// DAY PLANNER
+// ============================================
+
+enum PlannerCategory {
+  CLIENT_WORK
+  SALES
+  MEETING
+  COMPANY_WORK
+}
+
+// One time block on someone's day. `day` is a plain YYYY-MM-DD key so time zones can't move it;
+// times are minutes from midnight.
+model PlannerBlock {
+  id       String          @id @default(cuid())
+  userId   String
+  day      String
+  startMin Int
+  endMin   Int
+  category PlannerCategory
+  title    String?
+  done     Boolean         @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, day])
+}
