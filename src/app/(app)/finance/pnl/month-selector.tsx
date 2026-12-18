@@ -4,11 +4,11 @@ import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
-export function MonthSelector({ currentYear, currentMonth }: { currentYear: number; currentMonth: number }) {
+export function MonthSelector({ currentYear, currentMonth, basePath = '/finance/pnl' }: { currentYear: number; currentMonth: number; basePath?: string }) {
   const router = useRouter()
 
   const goTo = (year: number, month: number) => {
-    router.push(`/finance/pnl?year=${year}&month=${month}`)
+    router.push(`${basePath}?year=${year}&month=${month}`)
   }
 
   const prevMonth = () => {

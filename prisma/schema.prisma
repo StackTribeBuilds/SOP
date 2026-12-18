@@ -754,3 +754,68 @@ model AuditItem {
 
   @@index([kind, status])
 }
+
+// ============================================
+// FOUNDER PAY & RESERVE (Partnership Deed Clause 8)
+// ============================================
+
+enum PayMonthStatus {
+  DRAFT // being prepared
+  SHARED // calculation shared with the other partner (Deed 8.8); frozen until paid or reopened
+  PAID // base pay and profit share recorded, funds credited
+}
+
+enum FundKind {
+  RESERVE
+  TAX
+  GROWTH
+}
+
+// One pay calculation per month. Inputs are kept so the numbers can be checked later;
+// `result` is the full computePay() output at the time it was saved.
+model PayMonth {
+  id               String         @id @default(cuid())
+  month            DateTime       @unique // first day of the month
+  moneyReceived    Float
+  gstCollected     Float          @default(0)
+  unearnedAdvances Float          @default(0)
+  earnedAdvances   Float          @default(0)
+  operatingCosts   Float
+  openingReserve   Float
+  settings         Json
+  result           Json
+  status           PayMonthStatus @default(DRAFT)
+  notes            String?
+
+  preparedById   String?
+  preparedByName String?
+  sharedAt       DateTime?
+  reviewedById   String?
+  reviewedByName String?
+  reviewedAt     DateTime?
+  paidAt         DateTime?
+
+  fundEntries FundEntry[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Money moving in or out of the reserve, tax account or growth fund.
+// Positive = into the fund, negative = out of it. Balances are the sum of entries.
+model FundEntry {
+  id          String   @id @default(cuid())
+  fund        FundKind
+  amount      Float
+  date        DateTime
+  description String
+
+  payMonthId String?
+  payMonth   PayMonth? @relation(fields: [payMonthId], references: [id], onDelete: Cascade)
+
+  createdById   String?
+  createdByName String?
+  createdAt     DateTime @default(now())
+
+  @@index([fund, date])
+}

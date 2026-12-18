@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { signOut, useSession } from 'next-auth/react'
-import {
+import { Scale,
   BarChart3, BookOpen, Briefcase, CalendarCheck, CalendarClock, CalendarDays, CalendarRange, Columns3, FileSpreadsheet, Stamp,
   FolderKanban, Gauge, Handshake, LineChart, ListChecks, LogOut, Mail, Menu, PiggyBank, Radar, Receipt, ScrollText, Send, Sun, Target,
   TrendingUp, Users, Wallet, X, type LucideIcon,
@@ -57,6 +57,7 @@ const founderNav: NavGroup[] = [
       { name: 'Cash forecast', href: '/finance/forecast', icon: LineChart },
       { name: 'P&L', href: '/finance/pnl', icon: BarChart3 },
       { name: 'Expenses', href: '/finance/expenses', icon: Wallet },
+      { name: 'Pay & reserve', href: '/finance/pay', icon: Scale },
       { name: 'Founder pay', href: '/finance/withdrawals', icon: PiggyBank },
     ],
   },
